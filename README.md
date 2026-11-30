@@ -1,11 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/prisme-white.svg">
-  <img src="assets/prisme-black.svg" alt="prisme" width="160">
-</picture>
+![prisme: open source document editor with terminal](assets/banner.jpg)
 
 # prisme
 
-An open prism editor: one folder, seen as rendered Markdown, drawn Mermaid diagrams and compiled LaTeX, with an editor and a terminal beside it. Read your docs, make quick fixes, and run your shell, CLI or agent right next to them.
+An open source document editor with a terminal: one folder, seen as rendered Markdown, drawn Mermaid diagrams and LaTeX compiled to PDF, with an editor and a terminal beside it. Read your docs, make quick fixes, and run your shell, CLI or agent right next to them. LaTeX needs nothing installed: prisme comes with its own TeX.
+
+**Website:** [prisme.kuritzu.de](https://prisme.kuritzu.de) · **Download:** [latest release](https://github.com/kritzerenkrieg/prisme/releases/latest)
 
 prisme was called maido up to 0.4. Its first start takes over maido's saved tabs, settings and caches.
 
@@ -13,19 +12,17 @@ prisme was called maido up to 0.4. Its first start takes over maido's saved tabs
 
 ## Why prisme
 
-Most of what an agent or a CLI writes ends up as Markdown. prisme is for reading that well: open a folder, watch documents update as files change on disk, and keep a terminal one keystroke away. It reads first and edits second, and it stays small.
+Most of what an agent or a CLI writes ends up as Markdown, LaTeX or a diagram. prisme is for reading that well: open a folder, watch documents update as files change on disk, and keep a terminal one keystroke away. It reads first and edits second, and it stays small.
 
 ## Features
-
-![prisme: Explorer with two folders, the editor with its live preview, and a terminal](assets/screenshot-1.png)
 
 ### Reading
 - **Rendered Markdown** with code highlighting, an outline, tabs and links between documents. Only the blocks that changed are redrawn, so live reload stays smooth, and what changed is flashed so you see what an agent just did.
 - **Math** with KaTeX: `$…$`, `$$…$$` and `math` fences, typeset only when a document has any.
-- **LaTeX files.** `.tex` documents are compiled to PDF with your own TeX, or the Tectonic that comes with prisme when you have none, again on every change, and are coloured in the editor: see the [guide](GUIDE.md#latex).
+- **LaTeX with nothing to install.** `.tex` documents are compiled to PDF with your own TeX, or the TeX that comes with prisme when you have none, again on every save and while you type, and are coloured in the editor. The bundled TeX works offline from the first compile, with the common packages, BibTeX and its usual styles, and biblatex through BibTeX. Build files stay in prisme's cache, never beside your document, and a document cannot write outside its output folder. See the [guide](GUIDE.md#latex).
 - **Mermaid built in.** Diagrams in fenced blocks or `.mmd` files, with zoom, pan and export to PDF, PNG or JPG.
 - **Pictures and PDFs** open as tabs too. PDFs are drawn page by page, only the pages near the view, with zoom, selectable text, page steps and autoscroll.
-- **Themes and reading settings.** System, light or dark; serif or sans; text size and page margins.
+- **Themes and sizing.** System, light or dark; serif or sans; text size and page margins. Zoom documents, PDFs and terminals (also by touchpad pinch), and scale the whole interface from 50 to 200%.
 
 ### Working
 - **More than one folder.** Add folders to a workspace; each sits under its own highlighted header in the Explorer, and quick open, search and live updates cover them all. Recent folders are one click away in *File > Open recent*.
@@ -33,6 +30,7 @@ Most of what an agent or a CLI writes ends up as Markdown. prisme is for reading
 - **A terminal beside the docs.** Real PTY sessions in your workspace folder. Paths in the output are clickable, and code blocks have a "send to terminal" button. An agent is just a program in a terminal.
 - **An editor for quick fixes.** CodeMirror with a live preview beside it, scroll-synced, loaded only when you start editing. Saves never overwrite a change made on disk behind your back.
 - **Find your way.** Quick open (`Ctrl+O`), a command palette (`Ctrl+Shift+P`), full-text search across the workspace, and find in the document with `3 of 12` counting and jump to a match by number.
+- **Git, simply.** One panel for what changed, commit and sync (commit, pull, push) over your own `git`, and compare any file with its last commit.
 - **Compare.** A diff window for files or pasted text, side by side or inline, also rendered for Markdown.
 - **Follow mode.** Switch to each document as it changes on disk, to watch an agent work.
 - **Print and export** to PDF: documents, diagram files and PDFs.
@@ -71,7 +69,15 @@ Every command and shortcut is in the [guide](GUIDE.md).
 
 ## Install
 
-Prebuilt packages (`.deb` and AppImage) are on the [Releases tab](https://github.com/kritzerenkrieg/prisme/releases) of the GitHub repository. Download the latest one from there, or build it yourself below.
+Download the [latest release](https://github.com/kritzerenkrieg/prisme/releases/latest), or build it yourself below.
+
+| Platform | Package |
+|---|---|
+| Linux (x86-64) | `.deb` or AppImage |
+| macOS (Apple silicon and Intel) | universal `.dmg` |
+| Windows (x64) | installer (`-setup.exe`) |
+
+Released builds check for updates once a day; the AppImage, Windows and macOS builds update themselves. prisme is tested on Linux first; macOS and Windows are not tested yet.
 
 ## Build
 
@@ -83,6 +89,8 @@ pnpm dev        # development
 pnpm build      # release binary, no bundle
 pnpm release    # also builds the packages
 ```
+
+The first build downloads prisme's TeX and compiles the starting package cache that ships with it, which takes a few minutes.
 
 ## Learn more
 
