@@ -19,7 +19,7 @@ Most of what an agent or a CLI writes ends up as Markdown, LaTeX or a diagram. p
 ### Reading
 - **Rendered Markdown** with code highlighting, an outline, tabs and links between documents. Only the blocks that changed are redrawn, so live reload stays smooth, and what changed is flashed so you see what an agent just did.
 - **Math** with KaTeX: `$…$`, `$$…$$` and `math` fences, typeset only when a document has any.
-- **LaTeX with nothing to install.** `.tex` documents are compiled to PDF with your own TeX, or the TeX that comes with prisme when you have none, again on every save and while you type, and are coloured in the editor. The bundled TeX works offline from the first compile, with the common packages, BibTeX and its usual styles, and biblatex through BibTeX. Build files stay in prisme's cache, never beside your document, and a document cannot write outside its output folder. See the [guide](GUIDE.md#latex).
+- **LaTeX with nothing to install.** `.tex` documents are compiled to PDF with your own TeX, or the TeX that comes with prisme when you have none, again on every save and while you type, and are coloured in the editor. The bundled TeX works offline from the first compile, with the common packages, BibTeX and its usual styles, and biblatex through BibTeX. Build files stay in prisme's cache, never beside your document, and a document cannot write outside its output folder (except with your own LuaLaTeX, which a document only gets once you allow it for the folder). See the [guide](GUIDE.md#latex).
 - **Mermaid built in.** Diagrams in fenced blocks or `.mmd` files, with zoom, pan and export to PDF, PNG or JPG.
 - **Pictures and PDFs** open as tabs too. PDFs are drawn page by page, only the pages near the view, with zoom, selectable text, page steps and autoscroll.
 - **Themes and sizing.** System, light or dark; serif or sans; text size and page margins. Zoom documents, PDFs and terminals (also by touchpad pinch), and scale the whole interface from 50 to 200%.
@@ -77,7 +77,7 @@ Download the [latest release](https://github.com/kritzerenkrieg/prisme/releases/
 | macOS (Apple silicon and Intel) | universal `.dmg` |
 | Windows (x64) | installer (`-setup.exe`) |
 
-Released builds check for updates once a day; the AppImage, Windows and macOS builds update themselves. prisme is tested on Linux first; macOS and Windows are not tested yet.
+The packages on the Releases page check for updates once a day, and the AppImage, Windows and macOS ones update themselves; a build you make yourself does not check. prisme is tested on Linux first; macOS and Windows are not tested yet.
 
 ## Build
 

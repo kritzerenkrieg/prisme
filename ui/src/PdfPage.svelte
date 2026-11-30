@@ -475,7 +475,9 @@
           canvas.height = Math.floor(viewport.height)
           await page.render({ canvas, viewport }).promise
           const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'))
-          if (blob) urls.push(URL.createObjectURL(blob))
+          // A page that cannot be encoded stops the print (the catch frees the others).
+          if (!blob) throw new Error(`page ${n} could not be drawn for printing`)
+          urls.push(URL.createObjectURL(blob))
         }
       } catch (e) {
         urls.forEach((u) => URL.revokeObjectURL(u))
