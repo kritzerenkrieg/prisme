@@ -498,6 +498,8 @@
       if (imgs.length !== urls.length) throw new Error('the pages for printing were not shown')
       const failed = (await Promise.allSettled(imgs.map((img) => img.decode()))).filter((r) => r.status === 'rejected').length
       if (failed) throw new Error(`${failed} of ${imgs.length} pages could not be drawn for printing`)
+      // The same file reloaded meanwhile replaces the PDF and drops these pictures.
+      if (doc !== pdf || imgs.some((img) => !img.isConnected)) throw new Error('the PDF changed while it was being prepared')
     })().finally(() => (printing = null))
     return printing
   }
