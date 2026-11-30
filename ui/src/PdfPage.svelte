@@ -490,8 +490,12 @@
       clearPrint()
       printed = urls
       await tick()
-      // Pictures decoded before the print dialog takes its copy of the page.
-      await Promise.all([...(wrap?.querySelectorAll('.pdf-print img') ?? [])].map((img) => (img as HTMLImageElement).decode().catch(() => {})))
+      // Pictures decoded before the print dialog takes its copy of the page;
+      // one that cannot load stops the print rather than printing blank pages.
+      const imgs = [...(wrap?.querySelectorAll<HTMLImageElement>('.pdf-print img') ?? [])]
+      if (imgs.length !== urls.length) throw new Error('the pages for printing were not shown')
+      const failed = (await Promise.allSettled(imgs.map((img) => img.decode()))).filter((r) => r.status === 'rejected').length
+      if (failed) throw new Error(`${failed} of ${imgs.length} pages could not be drawn for printing`)
     })().finally(() => (printing = null))
     return printing
   }
